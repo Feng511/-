@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: #fff;
+            line-height: 1.6;
+        }
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid #4fc3f7;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .sub-title {
+            font-size: 18px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #4fc3f7;
+            color: #000;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 0 8px;
+        }
+        .nav-btn:hover {
+            background: #0288d1;
+            color: #fff;
+        }
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #4fc3f7;
+            display: inline-block;
+            left: 50%;
+            position: relative;
+            transform: translateX(-50%);
+            padding-bottom: 10px;
+        }
+        .about-box {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 17px;
+            opacity: 0.9;
+        }
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .skill-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .skill-item:hover {
+            background: rgba(79, 195, 247, 0.2);
+            transform: translateY(-6px);
+        }
+        .contact-info {
+            text-align: center;
+            font-size: 18px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 首页头部 -->
+    <header>
+        <img class="avatar" src="https://picsum.photos/id/1005/200/200" alt="个人头像">
+        <h1>XXX</h1>
+        <p class="sub-title>计算机专业学生 | 前端爱好者</p>
+        <div class="nav-group">
+            <a href="#about" class="nav-btn">关于我</a>
+            <a href="#skill" class="nav-btn">技能</a>
+            <a href="#contact" class="nav-btn">联系方式</a>
+        </div>
+    </header>
+
+    <!-- 关于我 -->
+    <section id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-box">
+            <div class="about-text">
+                <p>大家好，我是一名在校计算机专业学生，热爱网页前端开发，熟练使用HTML、CSS、JavaScript制作静态页面。</p>
+                <br>
+                <p>平时喜欢研究UI页面设计，尝试使用AI辅助快速生成页面布局与配色，擅长制作简洁美观的单页网站，本网站为课程期末大作业。</p>
+                <br>
+                <p>学习目标：持续深耕前端技术，学习Vue、React框架，独立完成更多完整网页项目。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能板块 -->
+    <section id="skill">
+        <h2 class="section-title">专业技能</h2>
+        <div class="skill-list">
+            <div class="skill-item">
+                <h3>HTML</h3>
+                <p>页面结构搭建</p>
+            </div>
+            <div class="skill-item">
+                <h3>CSS</h3>
+                <p>页面美化、响应式</p>
+            </div>
+            <div class="skill-item">
+                <h3>JavaScript</h3>
+                <p>简单交互效果</p>
+            </div>
+            <div class="skill-item">
+                <h3>AI辅助设计</h3>
+                <p>AI生成页面代码、配色</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact">
+        <h2 class="section-title">联系我</h2>
+        <div class="contact-info">
+            <p>邮箱：xxx@163.com</p>
+            <p>微信：xxxxxxx</p>
+            <p>Gitee主页：你的Gitee地址</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 个人单页网站 | 课程期末大作业
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('.nav-btn').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                })
+            })
+        })
+    </script>
+</body>
+</html>
